@@ -258,6 +258,7 @@ The constructor accepts additional options:
 - `retry_backoff_seconds_base` sets the base delay in seconds for exponential backoff.
 - `retry_backoff_seconds_max` caps the delay between retries in seconds; `None` (the default) leaves exponential backoff uncapped.
 - `max_list_pages` limits successful pages per automatic `list_tools()` or `list_prompts()` call. `None` (the default) applies no page limit. With a positive integer limit, completion on the final permitted page succeeds; further continuation raises `UserError` without returning or caching a partial list.
+- `renew_expired_session` recovers from a session the server has expired: a request carrying a server-issued session ID that receives HTTP 404 returns an error without retrying, and the next operation after pending requests finish starts a new session in the context of the explicit connect. Server-side state may be lost; caller-supplied session IDs are never replaced. Defaults to `False`.
 - `tool_filter` lets you expose only a subset of tools (see [Tool filtering](#tool-filtering)).
 - `require_approval` enables human-in-the-loop approval policies on local MCP tools.
 - `failure_error_function` customizes model-visible MCP tool failure messages; set it to `None` to raise errors instead.
